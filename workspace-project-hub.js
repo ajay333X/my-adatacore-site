@@ -19,7 +19,9 @@ function initElements(){
  if(!$('acHomeProjects')){
   const home=document.createElement('section');home.id='acHomeProjects';
   home.innerHTML='<div class="ac-home-intro"><h2>Your projects</h2><p>Open a project for its instructions, resources, feedback, and announcements. Start work from Assignments.</p></div><div class="ac-home-empty" id="acHomeProjectCards">Loading your assigned projects…</div>';
-  overview.insertBefore(home,overview.firstElementChild);
+  const summary=overview.querySelector(':scope > .quick-stats');
+  if(document.body.classList.contains('ac-contributor-dashboard')&&summary)summary.after(home);
+  else overview.insertBefore(home,overview.firstElementChild);
  }
  if(!$('view-project')){
   const section=document.createElement('section');section.id='view-project';section.className='workspace-view';
@@ -220,11 +222,16 @@ async function loadMyRecordings(){
  if(!host.children.length)host.textContent='No submitted audio tracks were found for your account.';
 }
 
+const projectTypeLabel = value => {
+ const kind=String(value||'').trim().replace(/[_-]+/g,' ');
+ return kind ? kind[0].toUpperCase()+kind.slice(1) : 'Project';
+};
+
 function renderProjects(){
  const host=$('acHomeProjectCards');if(!host)return;
  host.className=projects.length?'ac-project-grid':'ac-home-empty';
  host.innerHTML=projects.length?projects.map(p=>
- '<a class="ac-project-card" href="'+projectLink(p.id)+'" data-project-id="'+Number(p.id)+'"><div class="ac-pr-top"><span class="ac-pr-type">'+esc(p.type==='transcription'?'Transcription':p.type==='voice_recording'?'Voice recording':p.type||'Project')+'</span><span class="pill pill-green">Assigned</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||'Project instructions, feedback and updates are available inside.')+'</p><div class="ac-pr-action"><span class="ac-project-code-tag">'+esc(p.project_code||'Project')+'</span><strong style="color:var(--brand);font-size:11px">View project →</strong></div></a>').join(''):'No active project access appears on this account. Your available task assignments remain accessible under Assignments.';
+ '<a class="ac-project-card" href="'+projectLink(p.id)+'" data-project-id="'+Number(p.id)+'"><div class="ac-pr-top"><span class="ac-pr-type">'+esc(projectTypeLabel(p.type))+'</span><span class="pill pill-green">Assigned</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||'Project instructions, feedback and updates are available inside.')+'</p><div class="ac-pr-action"><span class="ac-project-code-tag">'+esc(p.project_code||'Project')+'</span><strong style="color:var(--brand);font-size:11px">View project →</strong></div></a>').join(''):'No active project access appears on this account. Your available task assignments remain accessible under Assignments.';
 }
 async function readList(){
  try{

@@ -17,6 +17,7 @@ html[data-dashboard-theme="dark"]{color-scheme:dark}body{min-height:100vh;transi
 </style>
 <link rel="stylesheet" href="/adatacore-brand.css?v=1"></head>
 <body>
+<a class="ac-dashboard-skip" hidden href="#workspaceMain">Skip to main content</a>
 <div id="loadingBar" class="loading-bar"></div>
 <div class="app-shell">
 <aside class="sidebar">
@@ -25,9 +26,36 @@ html[data-dashboard-theme="dark"]{color-scheme:dark}body{min-height:100vh;transi
 <div class="nav-group"><div class="nav-label">Community</div><a class="nav-link" href="https://join.slack.com/t/adatacore/shared_invite/zt-3wykfbp68-I8XlYSMFTxb5_3JrNA~gAQ" target="_blank" rel="noopener noreferrer">Slack Community ↗</a><div class="sidebar-help">Support and project updates.</div></div>
 <div class="nav-group"><div class="nav-label">Account</div><div id="adminLink"></div><button id="themeToggle" class="nav-link" type="button"><span id="themeIcon" class="theme-icon">☾</span><span id="themeLabel">Dark mode</span></button><button id="logout" class="nav-link">Sign out</button></div>
 </aside>
-<main class="app-main">
-<header class="page-header"><div><div id="viewEyebrow" class="eyebrow">Contributor workspace</div><h1 id="viewHeading">Overview</h1><div id="viewSub" class="page-sub">Your work, balance and recent activity at a glance.</div></div><div class="profile-chip"><div id="avatar" class="avatar">A</div><div><div id="name" style="font-weight:700">User</div><div class="profile-role">Contributor</div></div></div></header>
-<section id="view-overview" class="workspace-view"><div class="quick-stats"><div class="card quick-stat"><div class="stat-label">Available balance</div><div class="stat-value">$<span id="balance">0.00</span></div><div class="stat-foot">Approved earnings not yet marked paid</div></div><div class="card quick-stat"><div class="stat-label">Active assignments</div><div class="stat-value" id="activeCount">0</div><div class="stat-foot">Tasks ready for you now</div></div><div class="card quick-stat"><div class="stat-label">Approved this week</div><div class="stat-value">$<span id="week">0.00</span></div><div class="stat-foot"><span id="weekTasks">0</span> approved submissions</div></div></div><div class="overview-columns"><div><div class="section-title"><div><div class="eyebrow">Next up</div><h2>Ready assignments</h2></div><a href="#assignments" class="pill pill-brand">View all</a></div><div id="overviewTasks" class="task-grid"><div class="card empty">Loading assignments…</div></div></div><div><div class="section-title"><div><div class="eyebrow">Recent</div><h2>Latest activity</h2></div><a href="#activity" class="pill">View all</a></div><div class="card"><div id="overviewActivity" class="activity-list"><div class="empty-compact">Loading activity…</div></div></div></div></div></section>
+<main class="app-main" id="workspaceMain" tabindex="-1">
+<header class="page-header"><div><div id="viewEyebrow" class="eyebrow">Contributor workspace</div><h1 id="viewHeading">Overview</h1><div id="viewSub" class="page-sub">Your work, balance and recent activity at a glance.</div><button type="button" id="dashboardLayoutToggle" class="ac-dashboard-layout-toggle" hidden>Switch to classic dashboard</button><span id="dashboardLayoutStatus" class="ac-dashboard-layout-status" role="status" hidden></span></div><div class="profile-chip"><div id="avatar" class="avatar">A</div><div><div id="name" style="font-weight:700">User</div><div class="profile-role">Contributor</div></div></div></header>
+<section id="view-overview" class="workspace-view" aria-label="Workspace overview">
+<div class="ac-dashboard-focus" hidden>
+  <div class="ac-focus-copy">
+    <div class="ac-focus-kicker"><span aria-hidden="true"></span> Your work</div>
+    <h2>Pick up where you left off</h2>
+    <p>Open a project to start or continue your work, or check what you’ve already submitted.</p>
+  </div>
+  <div class="ac-focus-actions">
+    <a class="ac-focus-primary" href="#assignments" data-view-link="assignments">Go to assignments <span aria-hidden="true">→</span></a>
+    <a class="ac-focus-secondary" href="#activity" data-view-link="activity">View activity</a>
+  </div>
+</div>
+<div class="quick-stats" role="group" aria-label="Workspace at a glance">
+  <div class="card quick-stat"><div class="stat-label">Available balance</div><div class="stat-value">$<span id="balance">0.00</span></div><div class="stat-foot">Approved earnings not yet marked paid</div></div>
+  <div class="card quick-stat"><div class="stat-label">Projects with assignments</div><div class="stat-value" id="activeCount">0</div><div class="stat-foot">Work ready for you now</div></div>
+  <div class="card quick-stat"><div class="stat-label">Approved in the last 7 days</div><div class="stat-value">$<span id="week">0.00</span></div><div class="stat-foot">Approved submissions: <span id="weekTasks">0</span></div></div>
+</div>
+<div class="overview-columns">
+  <section class="ac-overview-work" aria-labelledby="acReadyHeading">
+    <div class="section-title"><div><div class="eyebrow">Next up</div><h2 id="acReadyHeading">Ready assignments</h2></div><a href="#assignments" class="pill pill-brand" aria-label="View all assignments">View all</a></div>
+    <div id="overviewTasks" class="task-grid"><div class="card empty">Loading assignments…</div></div>
+  </section>
+  <section class="ac-overview-activity" aria-labelledby="acActivityHeading">
+    <div class="section-title"><div><div class="eyebrow">Recent</div><h2 id="acActivityHeading">Latest activity</h2></div><a href="#activity" class="pill" aria-label="View all activity">View all</a></div>
+    <div class="card"><div id="overviewActivity" class="activity-list"><div class="empty-compact">Loading activity…</div></div></div>
+  </section>
+</div>
+</section>
 <section id="view-assignments" class="workspace-view"><div class="section-title"><div><div class="eyebrow">Your work</div><h2>Ready to work</h2><div class="page-sub">Only assignments currently available to start or review.</div></div><span id="readyCount" class="pill pill-green">0 ready</span></div><div id="readyTasks" class="task-grid"><div class="card empty">Loading assignments…</div></div><div class="section-title section-spacer"><div><div class="eyebrow">History</div><h2>Past assignments</h2></div></div><div class="card"><div id="pastTasks" class="record-list"><div class="empty-compact">Loading history…</div></div></div></section>
 <section id="view-activity" class="workspace-view"><div class="section-title"><div><div class="eyebrow">Submission timeline</div><h2>Your activity</h2><div class="page-sub">Every submission with its real review status and timestamp.</div></div><span id="activityCount" class="pill">0 records</span></div><div class="card"><div id="activityFull" class="activity-list"><div class="empty-compact">Loading activity…</div></div></div></section>
 <section id="view-earnings" class="workspace-view"><div class="quick-stats earnings-stats"><div class="card quick-stat"><div class="stat-label">Approved earnings</div><div class="stat-value">$<span id="approvedTotal">0.00</span></div><div class="stat-foot">All approved work</div></div><div class="card quick-stat"><div class="stat-label">Awaiting payout</div><div class="stat-value">$<span id="pendingPayout">0.00</span></div><div class="stat-foot">Pending, scheduled or on hold</div></div><div class="card quick-stat"><div class="stat-label">Processing</div><div class="stat-value">$<span id="processingTotal">0.00</span></div><div class="stat-foot">Currently being processed</div></div><div class="card quick-stat"><div class="stat-label">Paid</div><div class="stat-value">$<span id="paidTotal">0.00</span></div><div class="stat-foot">Marked paid by Adatacore</div></div></div><div class="section-title"><div><div class="eyebrow">Payment ledger</div><h2>Earnings & payments</h2></div></div><div class="card"><div id="earningsRows" class="record-list"><div class="empty-compact">Loading earnings…</div></div><div class="payment-note">A payout date appears only after it has actually been scheduled.</div></div></section>
@@ -37,6 +65,8 @@ html[data-dashboard-theme="dark"]{color-scheme:dark}body{min-height:100vh;transi
 const SB_URL='https://llmhyezgcnbognmmsnzq.supabase.co',SB_KEY='sb_publishable_QfaSTpmmj6reyY-kCsmhng_7PKvCGml',db=supabase.createClient(SB_URL,SB_KEY),THEME_KEY='adatacore-dashboard-theme';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[c])),money=n=>Number(n||0).toFixed(2),date=v=>v?new Date(v).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'—';
 let profile=null,tasksData=[],subsData=[],paymentsData=[],lastLoad=0,loading=false;
+const dashboardSkip=document.querySelector('.ac-dashboard-skip');
+dashboardSkip?.addEventListener('click',e=>{e.preventDefault();$('workspaceMain').focus()});
 const viewMeta={overview:['Contributor workspace','Overview','Your work, balance and recent activity at a glance.'],assignments:['Workspace','Assignments','Current work and your assignment history.'],activity:['Workspace','Activity','A complete timeline of your submitted work.'],earnings:['Payments','Earnings & payments','Track approved earnings and the real payout status of every submission.'],profile:['Account','Profile & settings','Manage your contributor profile and account recovery options.']};
 function setView(raw){const key=viewMeta[raw]?raw:'overview';document.querySelectorAll('.workspace-view').forEach(x=>x.classList.toggle('active',x.id===`view-${key}`));document.querySelectorAll('[data-view-link]').forEach(x=>x.classList.toggle('active',x.dataset.viewLink===key));const m=viewMeta[key];$('viewEyebrow').textContent=m[0];$('viewHeading').textContent=m[1];$('viewSub').textContent=m[2];if(location.hash!==`#${key}`)history.replaceState(null,'',`#${key}`)}
 setView(location.hash.slice(1));window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));

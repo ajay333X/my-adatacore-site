@@ -1,5 +1,5 @@
 /* Contributor home / project details — layout only, existing task handlers remain intact */
-html.ac-contributor-simple #view-overview>.quick-stats,
+html.ac-contributor-simple body:not(.ac-contributor-dashboard) #view-overview>.quick-stats,
 html.ac-contributor-simple #view-overview>.overview-columns,
 html.ac-contributor-simple #view-overview #workspaceTools,
 html.ac-contributor-simple #view-overview #txfbOverview,
