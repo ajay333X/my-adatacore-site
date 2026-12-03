@@ -1,99 +1,68 @@
-/* Contributor overview only. Existing project, assignment and account data stay in their original components. */
-.ac-contributor-dashboard {
-  --ac-focus-surface: #252043;
-  --ac-focus-edge: #453968;
-  --ac-focus-text: #fcfaff;
-  --ac-focus-quiet: #e0d9f5;
-  --ac-focus-accent: #ddd0ff;
-  --ac-focus-ink: #2f2057;
-  --ac-focus-outline: #7955da;
-}
+/* The new Overview is a project index. Work, earnings and activity have their own views. */
+.ac-contributor-dashboard { --ac-overview-focus: #7955da; }
 html[data-adatacore-theme="dark"] .ac-contributor-dashboard,
-html:not([data-adatacore-theme])[data-dashboard-theme="dark"] .ac-contributor-dashboard {
-  --ac-focus-surface: #201a36;
-  --ac-focus-edge: #493d64;
-  --ac-focus-outline: #baa4fa;
-}
+html:not([data-adatacore-theme])[data-dashboard-theme="dark"] .ac-contributor-dashboard { --ac-overview-focus: #baa4fa; }
+
 .ac-contributor-dashboard .ac-dashboard-skip {
-  display: block;
-  position: fixed; top: 12px; left: 12px; z-index: 100000;
+  display: block; position: fixed; top: 12px; left: 12px; z-index: 100000;
   padding: 12px 16px; border-radius: 8px; color: var(--text); background: var(--panel);
   transform: translateY(-150%);
 }
 .ac-dashboard-skip:focus { transform: none; }
 .ac-contributor-dashboard :is(.ac-dashboard-skip, .sidebar .nav-link, #view-overview a, #view-overview button):focus-visible {
-  outline: 2px solid var(--ac-focus-outline); outline-offset: 3px;
+  outline: 2px solid var(--ac-overview-focus); outline-offset: 3px;
 }
 .ac-contributor-dashboard .app-main:focus { outline-offset: -3px; }
-/* The existing support-skills link owns the support form and ticket list. */
-.ac-contributor-dashboard .sidebar [data-view-link="support"] { display: none; }
-.ac-contributor-dashboard .app-main:has(#view-overview.active:not([hidden])) {
-  padding-inline: clamp(20px, 4vw, 64px);
+/* The original Support link owns the form and ticket list. */
+.ac-contributor-dashboard .sidebar [data-view-link="support"],
+.ac-contributor-dashboard .sidebar .ac-workspace-mode-wrap { display: none; }
+
+.ac-contributor-dashboard .app-main:has(#view-overview.active) {
+  padding-inline: clamp(18px, 4vw, 62px);
 }
-.ac-contributor-dashboard :is(#view-overview, .page-header, #workspaceAnnouncementCenter) {
-  max-inline-size: 1320px; margin-inline: auto;
+html.ac-contributor-simple .ac-contributor-dashboard #view-overview,
+.ac-contributor-dashboard .app-main:has(#view-overview.active) :is(.page-header,#workspaceAnnouncementCenter) {
+  max-inline-size: 880px; margin-inline: auto;
 }
-.ac-contributor-dashboard #view-overview > .ac-dashboard-focus {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  position: relative; isolation: isolate; overflow: hidden;
-  border: 1px solid var(--ac-focus-edge); border-radius: 20px;
-  padding: clamp(20px, 2.3vw, 30px);
-  background: linear-gradient(110deg, var(--ac-focus-surface) 54%, #3d2b63);
-  color: var(--ac-focus-text);
-}
-.ac-dashboard-focus::before {
-  position: absolute; z-index: -1; pointer-events: none; content: "";
-  inset: 0 0 0 48%; opacity: .22;
-  background: radial-gradient(circle, #e3d4ff 1px, transparent 1.6px) 2px 2px / 14px 14px;
-  mask-image: linear-gradient(to right, transparent 12%, #000 100%);
-}
-.ac-focus-copy { min-inline-size: 0; }
-.ac-focus-kicker {
-  display: flex; align-items: center; gap: 8px;
-  color: var(--ac-focus-accent); font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase;
-}
-.ac-focus-kicker span { inline-size: 7px; block-size: 7px; border-radius: 50%; background: #c3a9ff; }
-.ac-focus-copy h2 { margin: 9px 0 6px; font-size: clamp(23px, 2.8vw, 36px); line-height: 1.12; letter-spacing: -.04em; }
-.ac-focus-copy p { margin: 0; color: var(--ac-focus-quiet); font-size: 14px; line-height: 1.55; max-inline-size: 52ch; }
-.ac-focus-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.ac-focus-actions a {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  border-radius: 10px; border: 1px solid transparent;
-  padding: 10px 14px; min-block-size: 44px;
-  font-size: 13px; font-weight: 750; line-height: 1.3; text-decoration: none;
-}
-.ac-focus-primary { background: var(--ac-focus-accent); color: var(--ac-focus-ink); }
-.ac-focus-primary:hover { background: #eee5ff; color: var(--ac-focus-ink); }
-.ac-focus-secondary { color: var(--ac-focus-text); border-color: #a997c8 !important; background: #33274e; }
-.ac-focus-secondary:hover { background: #493767; color: var(--ac-focus-text); }
-.ac-contributor-dashboard #view-overview .ac-focus-actions a:focus-visible { outline-color: #f3eaff; }
-.ac-contributor-dashboard #view-overview > .quick-stats {
-  grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; margin-top: 16px;
-  border: 1px solid var(--line); border-radius: 15px; background: var(--panel);
-}
-.ac-contributor-dashboard #view-overview .quick-stat.card {
-  min-inline-size: 0; padding: 14px 18px; border: 0; border-radius: 0;
-  background: transparent; box-shadow: none;
-}
-.ac-contributor-dashboard #view-overview .quick-stat + .quick-stat { border-inline-start: 1px solid var(--line); }
-.ac-contributor-dashboard #view-overview .quick-stat .stat-label { font-size: 12px; font-weight: 650; text-transform: none; letter-spacing: normal; }
-.ac-contributor-dashboard #view-overview .quick-stat .stat-value { font-size: clamp(21px, 2.6vw, 28px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.ac-contributor-dashboard #view-overview .quick-stat .stat-foot { color: var(--muted); font-size: 12px; line-height: 1.4; }
-html.ac-contributor-simple .ac-contributor-dashboard #view-overview { max-inline-size: 1320px; }
-.ac-contributor-dashboard #acHomeProjects { margin-block-start: 26px; }
-html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-home-intro { margin-block: 0 14px; }
-html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-home-intro p {
-  font-size: 13px; line-height: 1.55; max-inline-size: 68ch;
+.ac-contributor-dashboard .app-main:has(#view-overview.active) .page-header { margin-block-end: 24px; }
+.ac-contributor-dashboard .app-main:has(#view-overview.active) :is(#viewEyebrow,#viewSub),
+.ac-contributor-dashboard #view-overview > .quick-stats,
+.ac-contributor-dashboard #view-overview .ac-home-intro p { display: none; }
+html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-home-intro { margin: 0 0 12px; }
+html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-home-intro h2 {
+  margin: 0; font-size: 17px; font-weight: 750; letter-spacing: -.015em;
 }
 html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-project-grid {
-  grid-template-columns: repeat(auto-fit,minmax(min(100%, 260px),1fr));
+  grid-template-columns: minmax(0,1fr); gap: 8px;
 }
 html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-project-card {
-  min-block-size: 148px; min-inline-size: 0;
-  gap: 8px; padding: 16px; border-radius: 14px; overflow-wrap: anywhere;
+  display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto;
+  align-items: center; gap: 3px 16px; min-block-size: 0; min-inline-size: 0;
+  padding: 13px 15px; border-radius: 10px; box-shadow: none; overflow-wrap: anywhere;
 }
-html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-project-card .ac-pr-top { flex-wrap: wrap; }
-html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-project-card p { font-size: 12px; }
+html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-project-card:hover {
+  background: var(--panel2); box-shadow: none; transform: none;
+}
+.ac-contributor-dashboard #view-overview .ac-project-card .ac-pr-top { display: contents; }
+.ac-contributor-dashboard #view-overview .ac-project-card :is(.ac-pr-top > .pill,p,.ac-pr-action) { display: none; }
+html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-project-card h3 {
+  grid-area: 1 / 1; margin: 0; font-size: 14px; line-height: 1.35; font-weight: 700;
+}
+html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-project-card .ac-pr-type {
+  grid-area: 2 / 1; justify-self: start; padding: 0; border-radius: 0;
+  background: transparent; color: var(--muted); font-size: 12px; font-weight: 500;
+}
+.ac-contributor-dashboard #view-overview .ac-project-card::after {
+  content: ""; grid-area: 1 / 2 / 3 / 3;
+  inline-size: 7px; block-size: 7px;
+  border: solid var(--muted); border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg); margin-inline: 2px 4px;
+}
+.ac-contributor-dashboard #view-overview #onboardingCard {
+  margin-block-start: 24px; box-shadow: none; border-radius: 10px;
+  padding: 12px 15px;
+}
+
 @media (max-width: 650px) {
   .ac-contributor-dashboard .sidebar {
     display: grid; grid-template-columns: repeat(3,max-content); gap: 7px 12px;
@@ -101,29 +70,23 @@ html.ac-contributor-simple .ac-contributor-dashboard #view-overview .ac-project-
   }
   .ac-contributor-dashboard .sidebar .brand { grid-column: 1 / -1; justify-self: start; padding: 0 0 1px; }
   .ac-contributor-dashboard .sidebar .nav-link { padding: 8px 10px; min-block-size: 38px; font-size: 12px; }
-
-  .ac-contributor-dashboard .app-main:has(#view-overview.active:not([hidden])) { padding-inline: 14px; }
-  .ac-contributor-dashboard #view-overview > .ac-dashboard-focus { align-items: flex-start; flex-direction: column; gap: 16px; border-radius: 16px; }
-  .ac-contributor-dashboard .app-main:has(#view-overview.active:not([hidden])) .page-header {
-    display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: start; column-gap: 8px;
+  .ac-contributor-dashboard .app-main:has(#view-overview.active) { padding-inline: 14px; }
+  .ac-contributor-dashboard .app-main:has(#view-overview.active) .page-header {
+    display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: start; gap: 8px;
   }
-  .ac-contributor-dashboard #view-overview .quick-stat.card { padding: 12px 10px; }
-  .ac-contributor-dashboard #view-overview .quick-stat .stat-label { font-size: 11px; line-height: 1.35; }
-  .ac-contributor-dashboard #view-overview .quick-stat .stat-foot { font-size: 11px; }
-}
-@media (max-width: 360px) {
-  .ac-focus-actions { display: grid; inline-size: 100%; }
-  .ac-contributor-dashboard #view-overview > .quick-stats { grid-template-columns: 1fr; }
-  .ac-contributor-dashboard #view-overview .quick-stat + .quick-stat { border-inline-start: 0; border-block-start: 1px solid var(--line); }
 }
 
-/* The control stays accessible in both layouts and doesn't show in project detail. */
 .ac-dashboard-layout-toggle { display: none; }
 body[data-dashboard-layout-key] .app-main:has(#view-overview.active) .ac-dashboard-layout-toggle:not([hidden]) {
   display: inline-flex; align-items: center; min-block-size: 36px;
   margin-block-start: 10px; padding: 6px 10px; border: 1px solid var(--line2);
   border-radius: 8px; background: var(--panel); color: var(--text);
   font: 650 12px/1.3 Inter, system-ui, sans-serif; text-align: start; cursor: pointer;
+}
+.ac-contributor-dashboard[data-dashboard-layout-key] .app-main:has(#view-overview.active) .ac-dashboard-layout-toggle:not([hidden]) {
+  margin-block-start: 3px; padding-inline: 0; border-color: transparent;
+  background: transparent; color: var(--muted); font-weight: 550;
+  text-decoration: underline; text-underline-offset: 3px;
 }
 @media (pointer: coarse) {
   body[data-dashboard-layout-key] .app-main:has(#view-overview.active) .ac-dashboard-layout-toggle:not([hidden]) { min-block-size: 44px; }

@@ -58,7 +58,7 @@
       let classic=false;
       try{classic=localStorage.getItem(dashboardLayoutKey)==='classic'}catch(_){}
       html=html.replace('<body>',`<body data-dashboard-layout-key="${dashboardLayoutKey}"${classic?'':' class="ac-contributor-dashboard"'}>`);
-      html=html.replace('</head>','<link rel="stylesheet" href="/workspace-dashboard.css?v=2"></head>');
+      html=html.replace('</head>','<link rel="stylesheet" href="/workspace-dashboard.css?v=3"></head>');
       dashboardAddon='<scr'+'ipt src="/workspace-dashboard-layout.js?v=1"></scr'+'ipt>';
     }
     const hubAddon='<scr'+'ipt src="/workspace-visual-pages.js?v=1"></scr'+'ipt><scr'+'ipt src="/workspace-project-hub.js?v=11"></scr'+'ipt><scr'+'ipt src="/workspace-library-video.js?v=1"></scr'+'ipt>';

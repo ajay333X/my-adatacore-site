@@ -22,8 +22,8 @@ test('overview polish is for the live contributor workspace, not support, sandbo
 
 test('overview links use existing routes and overview data retains its original DOM targets', () => {
   const html = read('workspace-core.html');
-  assert.match(html, /href="#assignments" data-view-link="assignments">Go to assignments/);
-  assert.match(html, /href="#activity" data-view-link="activity">View activity/);
+  assert.match(html, /data-view-link="assignments" href="#assignments">Assignments/);
+  assert.match(html, /data-view-link="activity" href="#activity">Activity/);
   for (const id of ['workspaceMain','balance','activeCount','week','weekTasks','overviewTasks','overviewActivity','readyTasks','activityFull']) {
     assert.equal(html.split('id="' + id + '"').length - 1, 1, id);
   }
@@ -78,4 +78,15 @@ test('layout switch is reversible without replacing or navigating the existing o
   assert.equal(saved.get(key), 'new');
   assert.equal(summary.nextElementSibling, projects);
   assert.equal(toggle.textContent, 'Switch to classic dashboard');
+});
+
+test('the new Overview is a compact project index, not a duplicate of the other tabs', () => {
+  const html = read('workspace-core.html');
+  const css = read('workspace-dashboard.css');
+  const overview = html.split('<section id="view-overview"')[1].split('<section id="view-assignments"')[0];
+  assert.doesNotMatch(overview, /ac-dashboard-focus|ac-focus-(primary|secondary)/);
+  assert.match(css, /\.ac-contributor-dashboard #view-overview > \.quick-stats,[^{]*\{ display: none; \}/);
+  assert.match(css, /\.ac-project-grid\s*\{\s*grid-template-columns: minmax\(0,1fr\)/);
+  assert.match(html, /<section id="view-earnings"/);
+  assert.match(html, /<section id="view-activity"/);
 });

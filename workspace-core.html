@@ -29,17 +29,6 @@ html[data-dashboard-theme="dark"]{color-scheme:dark}body{min-height:100vh;transi
 <main class="app-main" id="workspaceMain" tabindex="-1">
 <header class="page-header"><div><div id="viewEyebrow" class="eyebrow">Contributor workspace</div><h1 id="viewHeading">Overview</h1><div id="viewSub" class="page-sub">Your work, balance and recent activity at a glance.</div><button type="button" id="dashboardLayoutToggle" class="ac-dashboard-layout-toggle" hidden>Switch to classic dashboard</button><span id="dashboardLayoutStatus" class="ac-dashboard-layout-status" role="status" hidden></span></div><div class="profile-chip"><div id="avatar" class="avatar">A</div><div><div id="name" style="font-weight:700">User</div><div class="profile-role">Contributor</div></div></div></header>
 <section id="view-overview" class="workspace-view" aria-label="Workspace overview">
-<div class="ac-dashboard-focus" hidden>
-  <div class="ac-focus-copy">
-    <div class="ac-focus-kicker"><span aria-hidden="true"></span> Your work</div>
-    <h2>Pick up where you left off</h2>
-    <p>Open a project to start or continue your work, or check what you’ve already submitted.</p>
-  </div>
-  <div class="ac-focus-actions">
-    <a class="ac-focus-primary" href="#assignments" data-view-link="assignments">Go to assignments <span aria-hidden="true">→</span></a>
-    <a class="ac-focus-secondary" href="#activity" data-view-link="activity">View activity</a>
-  </div>
-</div>
 <div class="quick-stats" role="group" aria-label="Workspace at a glance">
   <div class="card quick-stat"><div class="stat-label">Available balance</div><div class="stat-value">$<span id="balance">0.00</span></div><div class="stat-foot">Approved earnings not yet marked paid</div></div>
   <div class="card quick-stat"><div class="stat-label">Projects with assignments</div><div class="stat-value" id="activeCount">0</div><div class="stat-foot">Work ready for you now</div></div>
